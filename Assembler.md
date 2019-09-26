@@ -97,9 +97,9 @@ Command `.comment` is very similar to `.name` and behaves identically in case of
 
 ## Other commands
 
-Some provided `.s` example files contain the command `.extend`.
+Some of the provided `.s` example files contain the command `.extend`.
 
-This command and all other commands excepting `.name` and `.comment`, is not described in the subject and is detected as an error by the original `asm` compiler.
+This command and all other commands excepting `.name` and `.comment`, are not described in the subject and are detected as an error by the original `asm` compiler.
 
 ## Executable code
 
@@ -119,7 +119,7 @@ Label consists of characters defined in the constant `LABEL_CHARS`. In `op.h` th
 
 Label can not containt characters other than those defined in the constant `LABEL_CHARS`.
 
-Label must be followed by a character definedd in constant `LABEL_CHAR`. In `op.h` it is `:`.
+Label must be followed by a character defined in constant `LABEL_CHAR`. In `op.h` it is `:`.
 
 #### Why do we need labels?
 
@@ -166,7 +166,7 @@ loop:    live %1
          zjmp %:loop
 ```
 
-Now it is the translators' job to clalculate the 'distance' between operations. It will calculate how many bytes to jump back and will insert this value in the byte-code.
+Now it is the translators' job to calculate the 'distance' between operations. It will calculate how many bytes to jump back and will insert this value in the byte-code.
 
 #### Examples
 
@@ -220,7 +220,7 @@ Important to have a `\n` at the end of line. Otherwise translator will print an 
 
 Assembly language consists of 16 operations. Each operation has 1 to 3 arguments.
 
-Information about operation names and arguments they receive is provided in the file `op.c`.
+Information about operation names and about arguments they receive is provided in the file `op.c`.
 
 
 Operation code|Operation name|Argument #1|Argument #2|Argument #3
@@ -278,15 +278,15 @@ Amount of registries is defined in the constant `REG_NUMBER` with the value `16`
 
 ### 2. Direct — `T_DIR`
 
-Direct argument consists of special character defined in the constant `DIRECT_CHAR` (`%`) and a number or label, which represent **direct value**.
+Direct argument consists of special character defined in the constant `DIRECT_CHAR` (`%`) and a number or label, which represents **direct value**.
 
-If there is a label in the argument, there must be the character defined in the constant `LABEL_CHAR` (`:`) in fronnt of it:
+If there is a label in the argument, there must be the character defined in the constant `LABEL_CHAR` (`:`) in front of it:
 
 ```
 sti r1, %:marker, %1
 ```
 
-> **What are direct and indirect values?**
+**What are direct and indirect values?**
 >
 > Let's consider a simple example.
 >
@@ -294,7 +294,7 @@ sti r1, %:marker, %1
 >
 > If `5` is an indirect, it reprsents a relative address, pointing five bytes forward from the current position.
 
-> **direct and indirect labels**
+**Direct and indirect labels**
 >
 > What is the difference between labels and numbers? 
 >
@@ -322,13 +322,14 @@ ld    :label, r7
 
 ## Delimiter character:
 
-To separate arguments it is used separator character, defined in `SEPARATOR_CHAR` constant as `,`:
+To separate arguments a delimiter character is used. It is defined in `SEPARATOR_CHAR` constant as `,`:
 
 ```
 ld    21, r7
 ```
 
-## Operations
+
+# Operations
 
 ### Operation `live`
 
@@ -338,7 +339,6 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 **Description**
 
-```
 Objectives of the operation:
 
 1. Reports that **cursor**, which performed this `live` operation, is alive.
