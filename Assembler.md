@@ -471,13 +471,13 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 Arguments of this operation are of the same type `T_REG`.
 
-* How it works:
+* **How it works**:
 
-> 1. Summ up value of registry number passed to it as first argument with the value of the registry number passed as second argument.
-> 
-> 2. Write the result of sum into the registry number passed to it as third parameter.
-> 
-> 3. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+1. Summ up value of registry number passed to it as first argument with the value of the registry number passed as second argument.
+
+2. Write the result of sum into the registry number passed to it as third parameter.
+
+3. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
 
 ### Operation `sub`
 
@@ -489,13 +489,13 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 Arguments of this operation are of the same type `T_REG`.
 
-* How it works:
+* **How it works**:
 
-> 1. Substract from the value of registry number passed to it as first argument, the value of the registry number passed as second argument.
-> 
-> 2. Write the result of sum into the registry number passed to it as third parameter.
-> 
-> 3. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+1. Substract from the value of registry number passed to it as first argument, the value of the registry number passed as second argument.
+
+2. Write the result of sum into the registry number passed to it as third parameter.
+
+3. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
 
 ### Operation `and`
 
@@ -507,27 +507,27 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 [BITWISE AND - Wikipedia](https://en.wikipedia.org/wiki/Bitwise_operation#AND)
 
-* How it works:
+* **How it works**:
 
-> It performs a bitwise AND operation for the values ​​of the first two arguments and writes the result into the register passed as the third argument
-> 
-> If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
-> 
-> First and second arguments can be of different types. Here is how to get values we need:
-> 
-> * Argument #1 or Argument #2 — `T_REG`
-> 
-> In this case we take the value from the registry passed as argument.
-> 
-> * Argument #1 or Argument #2 — `T_DIR`
-> 
-> In this case we take the value passed as argument.
-> 
-> * Argument #1 or Argument #2 — `T_IND`
-> 
-> Calculate the address where to read the value from: current cursor position + `<ARGUMENT> % IDX_MOD`.
-> 
-> Read four bytes from the memory starting with the address calculated in the previous step. It will be the value we need.
+It performs a bitwise AND operation for the values ​​of the first two arguments and writes the result into the register passed as the third argument
+
+If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+
+First and second arguments can be of different types. Here is how to get values we need:
+
+* Argument #1 or Argument #2 — `T_REG`
+
+In this case we take the value from the registry passed as argument.
+
+* Argument #1 or Argument #2 — `T_DIR`
+
+In this case we take the value passed as argument.
+
+* Argument #1 or Argument #2 — `T_IND`
+
+Calculate the address where to read the value from: current cursor position + `<ARGUMENT> % IDX_MOD`.
+
+Read four bytes from the memory starting with the address calculated in the previous step. It will be the value we need.
 
 ### Operation `or`
 
@@ -539,9 +539,9 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 [BITWISE OR - Wikipedia](https://en.wikipedia.org/wiki/Bitwise_operation#OR)
 
-* How it works:
+* **How it works**:
 
-> Identical to the operation AND described above.
+Identical to the operation AND described above.
 
 ### Operation `xor`
 
@@ -553,9 +553,9 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 [BITWISE XOR - Wikipedia](https://en.wikipedia.org/wiki/Bitwise_operation#XOR)
 
-* How it works:
+* **How it works**:
 
-> Identical to the operation AND described above.
+Identical to the operation AND described above.
 
 ### Operation `zjmp`
 
@@ -567,13 +567,13 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 This is that function affected by the value of the flag `carry`.
 
-* How it works:
+* **How it works**:
 
-> If `carry` is equal to `1`, this operation performs a 'jump'. It moves cursor to the address: current position + `<FIRST_ARGUMENT> % IDX_MOD`.
-> 
-> This operation allows us to jump back and forth to different places in memory and not to execute everything by order.
-> 
-> If `carry` is equal to `0`, 'jump' is not performed.
+If `carry` is equal to `1`, this operation performs a 'jump'. It moves cursor to the address: current position + `<FIRST_ARGUMENT> % IDX_MOD`.
+
+This operation allows us to jump back and forth to different places in memory and not to execute everything by order.
+
+If `carry` is equal to `0`, 'jump' is not performed.
 
 ### Operation `ldi`
 
@@ -585,23 +585,23 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 This operation saves a value into the registry that was passed as third argument.
 
-* How it works:
+* **How it works**:
 
-> To get the value, it has to read four bytes from the memory. The address of the bytes to be read is calculated as follows:
-> 
->     current position + `(<VALUE_OF_FIRST_ARGUMENT> + <VALUE_OF_SECOND_ARGUMENT>) % IDX_MOD`.
-> 
-> First and second arguments can be of different types. Here is how to get values we need:
-> 
-> * Argument #1 or Argument #2 — `T_REG`
-> 
-> Value from the regisry number passed as argument
-> 
-> * Argument #1 or Argument #2 — `T_DIR`
-> 
-> Value passed as argument
-> 
-> * Argument #1 — `T_IND`
+To get the value, it has to read four bytes from the memory. The address of the bytes to be read is calculated as follows:
+
+    current position + `(<VALUE_OF_FIRST_ARGUMENT> + <VALUE_OF_SECOND_ARGUMENT>) % IDX_MOD`.
+
+First and second arguments can be of different types. Here is how to get values we need:
+
+* Argument #1 or Argument #2 — `T_REG`
+
+Value from the regisry number passed as argument
+
+* Argument #1 or Argument #2 — `T_DIR`
+
+Value passed as argument
+
+* Argument #1 — `T_IND`
 
 Read four bytes from the address: current position + `<FIRST_ARGUMENT> % IDX_MOD`.
 
@@ -615,11 +615,11 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 This operation writes the value from the registry that was passed as first argument.
 
-* How it works:
+* **How it works**:
 
-> Address in memory to write the value to: current position + `(<VALUE_OF_SECOND_ARGUMENT> + <VALUE_OF_THIRD_ARGUMENT>) % IDX_MOD`.
-> 
-> How to get values is described above.
+Address in memory to write the value to: current position + `(<VALUE_OF_SECOND_ARGUMENT> + <VALUE_OF_THIRD_ARGUMENT>) % IDX_MOD`.
+
+How to get values is described above.
 
 ### Operation `fork`
 
@@ -651,7 +651,7 @@ The only difference between them is that in case of `T_IND` type for the first a
 > 
 > > ... we might have mistaken a bottle of water for a bottle of vodka.
 
-For the argument of type `T_DIR` nothing changes.
+With the argument of type `T_DIR` it's identical to operation `ld`.
 
 ### Operation `lldi`
 
