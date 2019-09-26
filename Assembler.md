@@ -690,7 +690,6 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 **Description**
 
 This operation takes the value from the registry passed as argument, casts it to the type `char` and prints ot to the standard output.
-Эта операция берет значение из регистра, который был передан в качестве единственного аргумента. Приводит его к типу `char`. И выводит на экран как ASCII-символ.
 
 ```
 (char)(value)
