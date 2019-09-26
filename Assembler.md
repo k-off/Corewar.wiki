@@ -244,7 +244,7 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 Understanding of operations and how they work with the arguments of different types is the base of understanding of "Corewar".
 
-# Operations ant their arguments
+# Operations and their arguments
 
 ## Arguments
 
