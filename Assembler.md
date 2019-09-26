@@ -343,7 +343,7 @@ Objectives of the operation:
 
 1. Reports that **cursor**, which performed this `live` operation, is alive.
 
-2. If argument of operation `live` is identical to the number of player saved in the cursor's registry`r1`, it reports player alive. If registry `r1` of the carriage executing operation `live` equals `-2`, and the argument of opeartion `live` equals to `-2`, virtual machine counts player `2` as alive.
+2. If argument of operation `live` is identical to the number of player saved in the cursor's registry`r1`, it **reports that player is alive**. If registry `r1` of the carriage executing operation `live` equals `-2`, and the argument of opeartion `live` equals to `-2`, **virtual machine counts player `2` as alive**.
 
 
 > **What is a cursor?**
@@ -363,7 +363,7 @@ Objectives of the operation:
 >
 > * Registries (`r1` ... `r16`) - variables that store cursor's data; their amount is defined by the constant `REG_NUMBER`
 >
-> * Flag `carry` - a special `boolean` variable that affects operation `zjmp` and can take one of the two values `1` or `0`.
+> * Flag `carry` - a special `boolean` variable that affects operation `zjmp` and can take one of the two values `1` and `0`.
 >
 > * Number of the cycle in which cursor reported `live` last time - this information is used to check whether cursor is still alive or not.
 >
@@ -375,50 +375,50 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 :-----:|:-----:|:-----:|:-----:|:-----:
 2|`ld`|`T_DIR` / `T_IND`|`T_REG`|—
 
-**Description**
+#### Description
 
 This operation loads value into the registry of the cursor. But its behavior depends on the type of the first argument:
 
-* How it works with the Argument #1 of type `T_DIR`
+* **How it works with the Argument #1 of type `T_DIR`**
 
-> If the first argument is `T_DIR`, then it will be loaded into the registry as is.
->
-> Actions performed:
->
-> 1. Write the number from the first argument into the registry received as second argument.
->
-> 2. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+If the first argument is `T_DIR`, then it will be loaded into the registry as is.
 
-* How it works with the Argument #1 of type `T_IND`
+Actions performed:
 
-> If the first argument is of type `T_IND`, it represents an address.
->
-> If we receive argument of this type, we must truncate it with a modulo operation: `<FIRST_ARGUMENT> % IDX_MOD`.
+1. Write the number from the first argument into the registry received as second argument.
 
-**What is `IDX_MOD`?**
+2. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
 
+* **How it works with the Argument #1 of type `T_IND`**
+
+If the first argument is of type `T_IND`, it represents an address.
+
+If we receive argument of this type, we must truncate it with a modulo operation: `<FIRST_ARGUMENT> % IDX_MOD`.
+
+> **What is `IDX_MOD`?**
+> 
 > `IDX_MOD` is another constant from the file `op.h`. It's value is defined as `(MEM_SIZE / 8)`, where `MEM_SIZE` is the size of memory in bytes. The virtual machine's memory size is `MEM_SIZE`. In this memory the champions will fight.
->
+> 
 > What is the constant `IDX_MOD` for? It is used to limit the maximum distance a cursor can jump in the memory. In the file `op.h` the `MEM_SIZE` is initialized with the value `(4 * 1024)`, so `IDX_MOD` equals to `512`.
->
+> 
 > This means a cursor can't move more than 512 bytes away from the current position.
->
+
 > After argument of type `T_IND` has been truncated, we use it as a relative address in memory - how many bytes forward or backward relative to the current position of the cursor is the position we need.
 
 **Actions performed:**
 
-> 1. Calculate address: current position of the cursor + `<FIRST_ARGUMENT> % IDX_MOD`.
->
-> 2. Read **four bytes** starting from the obtained address.
->
-> 3. Write the value from the step 2 into the registry passed as the second argument.
->
-> 4. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+1. Calculate address: current position of the cursor + `<FIRST_ARGUMENT> % IDX_MOD`.
 
-**Why do we read exactly four bytes?**
+2. Read **four bytes** starting from the obtained address.
 
-The registry size and direct value size are defined as 4 in the file `op.h`:
+3. Write the value from the step 2 into the registry passed as the second argument.
 
+4. If the written value is `0`, then set `carry` to `1`; if the written vaue is `!0` then set `carry` to `0`.
+
+> **Why do we read exactly four bytes?**
+> 
+> The registry size and direct value size are defined as 4 in the file `op.h`:
+> 
 >
 > ```
 > # define REG_SIZE    4
@@ -439,26 +439,27 @@ Operation code|Operation name|Argument #1|Argument #2|Argument #3
 
 **Description**
 
-This operation writes the value from the registry passed to it as the first parameter, but destination depends on the type of the second argument:ß
+This operation writes the value from the registry passed to it as the first parameter, but destination depends on the type of the second argument:
 
-* How it works with the Argument #2 of type `T_REG`
+* **How it works with the Argument #2 of type `T_REG`**
 
-> ```
-> st    r7, r11
-> ```
-> In this case value from the registry 7 is written to the registry 11
-> 
+```
+st    r7, r11
+```
+
+In this case value from the registry 7 is written to the registry 11
 
 
-* How it works with the Argument #2 of type `T_IND`
 
-> Type `T_IND` is related to the memory addresses, so `st` workflow is:
-> 
-> 1. Truncate indirect value by modulo: ` % IDX_MOD`.
-> 
-> 2. Calculate the address: current address of the cursor + `<SECOND_ARGUMENT> % IDX_MOD`.
-> 
-> 3. Write the value from the registry passed as first argument into the memory address calculated in the previous step.
+* **How it works with the Argument #2 of type `T_IND`**
+
+Type `T_IND` is related to the memory addresses, so `st` workflow is:
+
+1. Truncate indirect value by modulo: ` % IDX_MOD`.
+
+2. Calculate the address: current address of the cursor + `<SECOND_ARGUMENT> % IDX_MOD`.
+
+3. Write the value from the registry passed as first argument into the memory address calculated in the previous step.
 
 ### Operation `add`
 
