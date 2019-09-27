@@ -31,4 +31,4 @@ ld %0, r2
 zjmp %-19
 ```
 
-**Also, file `.cor` compiled from the restored `.s` file must be identical to the `.cor` file compiled from original one.
+**Also, file `.cor` compiled from the restored `.s` file must be identical to the `.cor` file compiled from original one.**
