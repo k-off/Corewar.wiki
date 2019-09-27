@@ -2,7 +2,7 @@
 
 2. [Resources](Resources)
 
-3. [Assembler](Assembler)
+3. [Assembly](Assembly)
 
 4. [Lexical Analysis](Lexical_Analysis)
 
