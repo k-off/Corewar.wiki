@@ -31,7 +31,7 @@ It is possible to study in detail how the provided translator program identifies
 
 # How it works
 
-Brute-forcing wrong inputs and reading the error messages of original `asm` we can find out the following:
+Brute-forcing original `asm` with wrong inputs and reading it's error messages we can find out the following:
 
 ## Commands order
 
