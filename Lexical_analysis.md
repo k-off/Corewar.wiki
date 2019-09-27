@@ -72,11 +72,11 @@ loop:sti r1, %:live, %1
 .comment"This city needs me"
 ```
 
-But obviously there are cases where shitespaces are mandatory.
+But obviously there are cases where whitespaces are mandatory.
 
 ## ±0
 
-Arguments can contain `-` sign, but a `+` will lead to an error message.
+Arguments can contain `-`, but a `+` will lead to an error message.
 
 There also can be present some leading zeroes:
 
@@ -86,7 +86,7 @@ live %0000042
 
 ## Registries
 
-The provided `asm` recognises as a registry a string containing charater `r` with one or two trailing digits.
+The provided `asm` recognises as a registry a string containing character `r` with one or two trailing digits.
 
 The following examples are valid:
 
@@ -104,7 +104,7 @@ r99
 
 Las example deserves some attention.
 
-Lack of error mesages on registry 99 means `asm` doesnt know about virtual machines' configuration and is not connected to the constant `REG_NUMBER`.
+Lack of error messages on registry 99 means `asm` doesn't know about virtual machines' configuration and is not connected to the constant `REG_NUMBER`.
 
 This is absolutely logic. Translator `asm` and the virtual machine are different programs which are not aware of each other's configuration (or even existence).
 
@@ -114,7 +114,7 @@ Invalid byte-code may become valid (and vice versa) if we change value of the co
 
 ### Two important cases (`r0` and `r00`)
 
-This two argumentss are translated without error messages by the original `asm`. But this contradicts to the subjecto of the project, which cearly states:
+This two arguments are translated without error messages by the original `asm`. But this contradicts to the subject of the project, which clearly states:
 
 > Registry: (`r1` <–> `rx` with `x` = `REG_NUMBER`)
 
@@ -122,9 +122,9 @@ So if we can explain behaviour of translator with the top boundary (it's not con
 
 ## Executable code size
 
-The size of executable code is not restricted by the translator. It will translate both files with one intruction and with one million instructions.
+The size of executable code is not restricted by the translator. It will translate both files with one instruction and with one million instructions.
 
-The size is limited in the virtual macine. The max size is defined in the constant `CHAMP_MAX_SIZE` in the file `op.h`:
+The size is limited in the virtual machine. The max size is defined in the constant `CHAMP_MAX_SIZE` in the file `op.h`:
 
 ```
 # define MEM_SIZE           (4 * 1024)
