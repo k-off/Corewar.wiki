@@ -1,6 +1,6 @@
 Visualization is a bonus part of the Corewar project, so there are a lot of different implementations.
 
-We will look at the original visualizer as an example. It is coded with the help of library [Ncurses] (http://www.cs.ukzn.ac.za/~hughm/os/notes/ncurses.html)
+We will look at the original visualizer as an example. It is coded with the help of library [Ncurses](http://www.cs.ukzn.ac.za/~hughm/os/notes/ncurses.html)
 
 ![Visualizer_png](wiki_resources/original_visualizer.png)
 
