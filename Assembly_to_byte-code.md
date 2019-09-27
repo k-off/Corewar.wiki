@@ -180,7 +180,7 @@ The code for each operation can be found in the operations table (1-16). For `st
 Lets write encoding byte in **bynary form**. Left most pair of bits stand for type of argument #1, next pair - for type of argument #2, third pair - for type of argument #3. Last pair is always `00`. Codes for different types can be found in **Arguments table**. 
 
 Argument #1|Argument #2|Argument #3|—|The whole byte|Decimal|Hex
-:-----:|:-----:|:-----:|:-----:|:-----:
+:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
 `T_REG`|`T_DIR`|`T_DIR`|—|—
 `01`|`10`|`10`|`00`|`01101000`
 
@@ -225,7 +225,7 @@ Operation code|Argument #1
 :-----:|:-----:
 1 byte|4 bytes
 
-**Final output in hex — `01 00 00 00 00`**.
+**Final output in hex — `01 0000 0000`**.
 
 ### Instruction #3
 
