@@ -2,7 +2,7 @@ Visualization is a bonus part of the Corewar project, so there are a lot of diff
 
 We will look at the original visualizer as an example. It is coded with the help of library [Ncurses] (http://www.cs.ukzn.ac.za/~hughm/os/notes/ncurses.html)
 
-![Visualizer_png](/wiki_resources/original_visualizer.png)
+![Visualizer_png](wiki_resources/original_visualizer.png)
 
 Each player has it's own color. The executable code of the champion will have it's color. The cursors (processes) which store player's number in their reqistry 1, will write to the board with the champion's color using operations `st` and `sti`.
 
