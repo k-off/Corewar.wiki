@@ -42,7 +42,7 @@ Places of commands for name and comment definitions can be switched
 .name       "Batman"
 ```
 
-## Line
+## `STRING`
 
 `STRING` token contains everything between opening and closing double quotation marks `"`, even if there are new line characters `\n` and comment characters (`#` or `;`) in between.
 
