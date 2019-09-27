@@ -102,7 +102,7 @@ r01
 r99
 ```
 
-Las example deserves some attention.
+Last example deserves some attention.
 
 Lack of error messages on registry 99 means `asm` doesn't know about virtual machines' configuration and is not connected to the constant `REG_NUMBER`.
 
