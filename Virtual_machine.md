@@ -2,7 +2,7 @@ After byte-code files are  generated, it is time to run the virtual machine.
 
 # Launch
 
-When launchinng `corewar` we have to pass `.cor` files as arguments:
+To start `corewar` we have to pass `.cor` files as arguments:
 
 ```
 $ ./corewar batman.cor ant-man.cor iron_man.cor
@@ -16,7 +16,7 @@ $ ./corewar batman.cor batman.cor batman.cor
 
 Vm doesn't care about players' names. It assigns unique IDs and handles players as `Player 1`, `Player 2` and `Player 3`.
 
-There is a constant `MAX_PLAYERS` initialized with value 4. It limits amount of players that can be loaded in a single game.
+There is a constant `MAX_PLAYERS` initialised with value 4. It limits amount of players that can be loaded in a single game.
 
 ## Flag `-n`
 
@@ -46,7 +46,7 @@ the number after `-n` must be  bigger than `0`,  should not exceed amount of pla
 
 # Validation
 
-The virtual machine reads the files with champions' bytecode and checks for the presence of the magic header, whether the code size in heder of the file matches the real one, and so on.
+The virtual machine reads the files with champions' bytecode and checks for the presence of the magic header, whether the code size in header of the file matches the real one, and so on.
 
 The max limit for player's executable code size (`682 bytes`):
 
@@ -66,17 +66,17 @@ After reading the file `vm` must have following data:
 * executable code size
 * executable code
 
-# Arena initialization
+# Arena initialisation
 
 Vm's memory is a battlefield (or arena) for champions. 
 
 If all the files and parameters were validated successfully, champions' executable codes must be loaded into the arena and fight.
 
-Arena size is defined by the `MEM_SIZE` constant, which is initialized with the value `4096`.
+Arena size is defined by the `MEM_SIZE` constant, which is initialised with the value `4096`.
 
 The start position of each player is defined as follows:
 
-* devide memory size by amount of champions
+* divide memory size by amount of champions
 
 * multiply the result by player's `id - 1`
 
@@ -97,7 +97,7 @@ player3 position **1365 * (3 - 1) = 2730**
 
 The virtual machine has a loop-memory. That is, after last cell you get to the first one.
 
-So for memory size `4096`, first cell index is `0` nad last cell index is `4095`.
+So for memory size `4096`, first cell index is `0` and last cell index is `4095`.
 
 To avoid addressing out of memory boundaries, we have to use modulo `4096` every time we deal with addresses. **And don't forget the negative cases**.
 
@@ -107,40 +107,40 @@ Before game starts, the value of the following variables must be set:
 
 * player last reported alive
 
-This is the variable showing the winner. It is initialized with the highest player id, and is updated every time operation `live` is performed.
+This is the variable showing the winner. It is initialised with the highest player id, and is updated every time operation `live` is performed.
 
 * cycles counter
 * counter for operation `live`, to check how many times this operation was performed during the last `cycles_to_die` cycles.
 * `cycles_to_die` — length of current check period in cycles. 
 
-This variable is initialized with the value of constant `CYCLES_TO_DIE` (`1536`).
+This variable is initialised with the value of constant `CYCLES_TO_DIE` (`1536`).
 
 * amount of checks performed
 
 What is a check and how it is performed we will discuss later.
 
-# Cursors (processes) initialization
+# Cursors (processes) initialisation
 
 After champions are loaded into the memory, at their beginnings are placed cursors.
 
 cursors contain following information:
 
 * `id` - unique.
-* `carry` - flag which can be changed by certain operations and which affects `zjmp operation`, initialized with value `false`.
+* `carry` - flag which can be changed by certain operations and which affects `zjmp operation`, initialised with value `false`.
 
-* `opcode` - operation code, before the battle starts it is not initialized.
+* `opcode` - operation code, before the battle starts it is not initialised.
 
 * `last_live` - number of cycle in which current cursor performed operation `live` last time.
 * `wait_cycles` - amount of cycles to wait before operation execution.
-* `posisition` - address in memory
+* `position` - address in memory
 * `jump` - amount of bytes cursor must jump to get to the next operation
-* `regisrties [REG_NUMBER]` - registries of current cursor
+* `registries [REG_NUMBER]` - registries of current cursor
 
-> All registries excepting r1 are initialized with `0`. r1 is initialized with the negated player id (`r1 = -player_id`).
+> All registries excepting r1 are initialised with `0`. r1 is initialised with the negated player id (`r1 = -player_id`).
 
 **Important**
 
-Cursor doesnt work for a certain player. It just executes the code it reads from the memory.
+Cursor doesn't work for a certain player. It just executes the code it reads from the memory.
 
 During the battle after operations `fork` or `lfork`, the new cursor will get all it's values from the parent cursor and not from the player.
 
@@ -160,7 +160,7 @@ Cursor 2 (Player 2)
 Cursor 1 (Player 1)
 ```
 
-That's it for the game initialization.
+That's it for the game initialisation.
 
 # Player introduction
 
@@ -179,9 +179,7 @@ Introducing contestants...
 
 One of the most important game variables is cycle counter.
 
-List of cursors is checked every cycle. Vm acts accordingly to the state of cursor - when needed, it assigns a new `opcode`, sets or decreases `wait_cycles`, or performes the operation, on which cursor is placed.
-
-
+List of cursors is checked every cycle. Vm acts accordingly to the state of cursor - when needed, it assigns a new `opcode`, sets or decreases `wait_cycles`, or performs the operation, on which cursor is placed.
 
 **The battle continues while at least one cursor is alive**
 
@@ -205,7 +203,7 @@ If during last `cycles_to_die` cycles operation `live` was performed `NBR_LIVE` 
 
 See `op.h` for values of constants.
 
-If opeartion `live` was performed less than `NBR_LIVE` times, vm counts how many checks were performed.
+If operation `live` was performed less than `NBR_LIVE` times, vm counts how many checks were performed.
 
 If after `MAX_CHECKS` checks `cycles_to_die` was not changed, it gets decreased.
 
@@ -223,11 +221,11 @@ Cycles|`live` executed, times|`cycles_to_die`|Current check counter
 
 > `live` counter is being reset after each check.
 
-> Current check counter includes all checks (current check as well) since `cycles_to_die` was changet for the last time.
+> Current check counter includes all checks (current check as well) since `cycles_to_die` was changed for the last time.
 
 Another example:
 
-Cucles|`live` executed, times|`cycles_to_die`|Current check counter
+Cycles|`live` executed, times|`cycles_to_die`|Current check counter
 :-----:|:-----:|:-----:|:----:
 ...|...|...|...
 24244|41437|136 -> 86|1
@@ -235,7 +233,7 @@ Cucles|`live` executed, times|`cycles_to_die`|Current check counter
 24366|10846|36 -> -14|1
 24367|186|-14 -> -64|1
 
-> This values can be reproduced with the champion Jinx, from `vm_champs.tar` archve, path: `champs/championships/2014/rabid-on/`.
+> This values can be reproduced with the champion Jinx, from `vm_champs.tar` archive, path: `champs/championships/2014/rabid-on/`.
 
 ## Inside the game loop
 
@@ -287,7 +285,7 @@ If operation code is valid, but encoding byte is invalid or one of arguments is 
 
 To get to the next operation, cursor must skip operation byte, encoding byte (if present), and arguments saved in the encoding byte.
 
-> That is why in the operations table there is `T_DIR` size even for the perations, which don't use this type of argument.
+> That is why in the operations table there is `T_DIR` size even for the operations, which don't use this type of argument.
 
 For example, opcode is `0x04`:
 
