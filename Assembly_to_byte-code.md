@@ -24,7 +24,7 @@ This is how the `.cor` content looks like:
 
 first four bytes of the file are "magic header"
 
-It is defined in the `COREWAR_EXEC_MAGIC` constantin the file `op.h` as `0xea83f3`.
+It is defined in the `COREWAR_EXEC_MAGIC` constant in the file `op.h` as `0xea83f3`.
 
 ### What is magic header why use it?
 
@@ -99,7 +99,7 @@ Code|Name|Argument #1|Argument #2|Argument #3|Codage octet|Size `T_DIR`
 > 
 > In more detail it will be covered in [corresponding chapter](Virtual_machine).
 
-[**The complete operatoins table**](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0)
+[**The complete operations table**](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0)
 
 ## Arguments table
 
@@ -119,7 +119,7 @@ Type|Assembly|Code|Size
 > 
 > Name of registry (`r1`, `r2`...) has size of 1 byte and is laced in the byte-code. But the registry itself is 4 byte big, as defined in the `REG_SIZE`constant, and is a variable of cursor.
 
-> **`T_DIR` argumets size**
+> **`T_DIR` arguments size**
 > 
 > As we can see in the operations table, size of arguments of type `T_DIR` is not fixed and depends on operation. but file `op.h`  contains a constant `T_DIR` defined with value — 4:
 > 
@@ -169,7 +169,7 @@ Operation code|Encoding byte|Argument #1|Argument #2|Argument #3
 :-----:|:-----:|:-----:|:-----:|:-----:
 1 byte|1 byte|1 byte|2 bytes|2 bytes
 
-#### Find values for all parts of opertaion.
+#### Find values for all parts of operation.
 
 **Operation code**
 
@@ -177,7 +177,7 @@ The code for each operation can be found in the operations table (1-16). For `st
 
 **Encoding byte for the arguments types**
 
-Lets write encoding byte in **bynary form**. Left most pair of bits stand for type of argument #1, next pair - for type of argument #2, third pair - for type of argument #3. Last pair is always `00`. Codes for different types can be found in **Arguments table**. 
+Lets write encoding byte in **binary form**. Left most pair of bits stand for type of argument #1, next pair - for type of argument #2, third pair - for type of argument #3. Last pair is always `00`. Codes for different types can be found in **Arguments table**. 
 
 Argument #1|Argument #2|Argument #3|—|The whole byte|Decimal|Hex
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
@@ -186,11 +186,11 @@ Argument #1|Argument #2|Argument #3|—|The whole byte|Decimal|Hex
 
 **Argument-registry `T_REG`**
 
-Convert the number of regitry `r1` into `0x01`.
+Convert the number of registry `r1` into `0x01`.
 
 **Argument-label `T_DIR`**
 
-Label is converteed into a number, which represents distance in bytes from the current position.
+Label is converted into a number, which represents distance in bytes from the current position.
 
 Label `live` points to the next operation, we know that current operation is 7 bytes, so the value to write is 7.
 
@@ -201,7 +201,7 @@ This value must be written on 2 bytes — `0x0007`.
 In this case we just take value and write as is on 2 bytes.
 
 
-**Final ouput for this operation**
+**Final output for this operation**
 
 System|Operation code|Encoding byte|Argument #1|Argument #2|Argument #3|**Final output**
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
@@ -218,7 +218,6 @@ live:
 ```
 
 The only major difference is that this operation doesn't have the encoding byte for argument types:
-Единственное существенное изменение состоит в том, что для данной операции не нужен код типов аргументов:
 
 Operation code|Argument #1
 :-----:|:-----:
