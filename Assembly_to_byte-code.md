@@ -205,9 +205,8 @@ In this case we just take value and write as is on 2 bytes.
 
 System|Operation code|Encoding byte|Argument #1|Argument #2|Argument #3|**Final output**
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
-`Decimal`|`11`|`104`|`1`|`7`|`1`|``
-:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
-`Hex`|`0x0B`|`0x68`|`0x01`|`0x07`|`0x01`|**`0B 68 01 00 07 00 01`**
+`Decimal`|`11`|`104`|`1`|`7`|`1`|
+`Hex`|`0x0B`|`0x68`|`0x01`|`0x07`|`0x01`|**`0B 68 01 0007 0001`**
 
 ### Operation #2
 
