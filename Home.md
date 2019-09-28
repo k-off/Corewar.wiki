@@ -17,3 +17,5 @@ This is a translation of [@VBrazhnik Corewar wiki-page](https://github.com/VBraz
 ### 7. [Virtual machine](Virtual_machine)
 
 ### 8. [Visualization](Visualization)
+
+##  9. [TABLES](https://docs.google.com/spreadsheets/d/1ziXLvEqy3oFjrGhLCWxmaHwun_PjYUfhlyYfgITBN0E/edit?usp=sharing)
