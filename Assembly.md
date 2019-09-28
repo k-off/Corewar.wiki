@@ -753,4 +753,4 @@ Code|Name|Cycles to wait
 15|`lfork`|1000
 16|`aff`|2
 
-[THE COMPLETE OPERATIONS TABLE](https://docs.google.com/spreadsheets/d/1xalyQbjJz6bk3hyRuvQ8e4E3J3_eAX5hrqwyp1IRrmw/edit#gid=0)
+[THE COMPLETE OPERATIONS TABLE](https://docs.google.com/spreadsheets/d/1ziXLvEqy3oFjrGhLCWxmaHwun_PjYUfhlyYfgITBN0E/edit?usp=sharing)
